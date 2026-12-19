@@ -1,0 +1,24 @@
+.local-spam-check-status {
+  --status-line: #8995a2;
+  --status-fill: #f2f5f8;
+  --status-text: #334155;
+  margin: 4px 0 12px;
+  padding: 9px 12px;
+  border-inline-start: 4px solid var(--status-line);
+  border-radius: 7px;
+  background: var(--status-fill);
+  color: var(--status-text);
+  font: 600 13px/1.4 system-ui, sans-serif;
+}
+
+.local-spam-check-status[data-state="spam"] {
+  --status-line: #b42318;
+  --status-fill: #fff4f2;
+  --status-text: #8e211a;
+}
+
+.local-spam-check-status[data-state="ham"] {
+  --status-line: #137059;
+  --status-fill: #e8f6ef;
+  --status-text: #12533e;
+}

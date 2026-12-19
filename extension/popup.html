@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiểm tra email spam</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Kiểm tra email spam</h1>
+    <p id="api-status" class="connection" role="status">Đang kết nối mô hình…</p>
+  </header>
+  <main>
+    <form id="prediction">
+      <label for="message">Nội dung email</label>
+      <textarea id="message" rows="5" maxlength="50000" required placeholder="Dán tiêu đề và nội dung email…"></textarea>
+      <button>Kiểm tra email</button>
+      <div id="prediction-result" class="result" role="status" hidden>
+        <strong id="verdict"></strong>
+        <div class="score"><label for="spam-score">Điểm spam</label><span id="spam-value"></span></div>
+        <progress id="spam-score" max="1" value="0"></progress>
+      </div>
+      <p id="prediction-note" class="note" role="status" hidden></p>
+    </form>
+
+    <section class="gmail" aria-labelledby="gmail-title">
+      <label id="gmail-title" for="scan-gmail">Tự động kiểm tra trong Gmail</label>
+      <input id="scan-gmail" type="checkbox" aria-describedby="gmail-help">
+      <p id="gmail-help">Mở một thư để xem kết quả ngay trong Gmail. Bản nháp đang soạn cũng được kiểm tra qua API trên máy này.</p>
+    </section>
+
+    <details>
+      <summary>Phân tích tần suất từ khóa</summary>
+      <form id="frequency">
+        <div class="fields">
+          <div><label for="keyword">Từ hoặc cụm từ</label><input id="keyword" placeholder="Ví dụ: free" maxlength="100" required></div>
+          <div><label for="repetitions">Số lần thêm</label><input id="repetitions" type="number" min="0" max="50" value="10" required></div>
+        </div>
+        <p class="note">Dùng nội dung phía trên làm email gốc. Khi để trống, mô hình dùng một thư hẹn họp mẫu.</p>
+        <button class="secondary">Phân tích</button>
+        <p id="frequency-note" class="note" role="status" hidden></p>
+        <section id="frequency-result" hidden aria-labelledby="chart-title">
+          <h2 id="chart-title">Điểm spam theo số lần thêm</h2>
+          <ol id="bars"></ol>
+        </section>
+      </form>
+    </details>
+  </main>
+</body>
+</html>

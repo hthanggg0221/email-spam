@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Kiểm tra email spam",
+  "version": "1.0.1",
+  "description": "Phân loại nội dung email với mô hình Naive Bayes chạy trên máy của bạn.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "action": {
+    "default_title": "Kiểm tra email spam",
+    "default_popup": "popup.html"
+  },
+  "background": {"service_worker": "background.js", "type": "module"},
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["gmail.js"],
+      "css": ["gmail.css"]
+    }
+  ]
+}

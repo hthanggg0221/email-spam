@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  --ink: #132f32;
+  --muted: #4e6568;
+  --line: #d7e2de;
+  --accent: #17624f;
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: #f7faf8;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { width: 400px; }
+body { margin: 0; }
+header { background: #102f2b; padding: 20px 22px 17px; color: #fff; }
+h1 { font-size: 22px; font-weight: 680; letter-spacing: -.025em; margin: 0; }
+.connection { color: #b9e6d3; font-size: 12px; margin: 4px 0 0; }
+.connection.error { color: #ffd4c6; }
+main { padding: 18px 22px 20px; }
+label, summary { font-weight: 650; }
+textarea, input:not([type=checkbox]) {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  margin-top: 5px;
+  border: 1px solid #b9cbc4;
+  border-radius: 7px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+}
+textarea { resize: vertical; min-height: 75px; max-height: 250px; }
+button {
+  width: 100%;
+  font: inherit;
+  font-weight: 650;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #104936; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 2px solid #0f765c; outline-offset: 2px; }
+.result { margin-top: 10px; padding: 10px 12px; border-radius: 7px; background: #e2f4eb; }
+.result[data-label="spam"] { color: #842619; background: #fdf0ed; accent-color: #b42318; }
+.result[data-label="unknown"] { background: #eef1f3; }
+.score { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; }
+progress { width: 100%; height: 9px; accent-color: var(--accent); }
+.result[data-label="spam"] progress { accent-color: #b42318; }
+.gmail { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px; margin-top: 16px; }
+.gmail input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+.gmail p, .note { color: var(--muted); font-size: 12px; margin: 5px 0 0; }
+.gmail p { grid-column: 1 / -1; margin-top: 0; }
+.note.error { color: #a42b20; }
+details { margin-top: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
+summary { cursor: pointer; }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr) 100px; gap: 10px; margin-top: 10px; }
+.secondary { background: transparent; color: var(--accent); }
+.secondary:hover { background: #e2f4eb; }
+#chart-title { font-size: 13px; margin: 12px 0 5px; }
+#bars { margin: 0; padding: 0 5px 0 0; max-height: 165px; overflow-y: auto; list-style: none; }
+#bars li { display: grid; grid-template-columns: 2em 1fr 4.5em; gap: 6px; align-items: center; font-size: 12px; }
+#bars li span:last-child { text-align: right; }
